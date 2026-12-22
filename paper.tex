@@ -1,0 +1,614 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise]{cleveref}
+\setlength{\emergencystretch}{1.6em}
+\hypersetup{pdftitle={The range of balanced excited random walks and a zero-one law in the plane},
+  pdfauthor={Yitzchak Shmalo}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{figure}{Figure}{Figures}
+\crefname{section}{Section}{Sections}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\TT}{\mathbb T}
+
+\title{The range of balanced excited random walks\\ and a zero--one law in the plane}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of
+Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel.}}
+\date{December 22, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A walk on $\ZZ^2$ takes a fair horizontal step when it leaves a site for the first time and a fair vertical step on every later departure. We prove that the number $R_t$ of sites visited by time $t$ satisfies
+$c\,t/\bigl((\log t)^2(\log\log t)^3\bigr)\le R_t\le C\,t/\log\log t$ for all large $t$, almost surely. In particular $\log R_t/\log t\to1$. We also prove that the walk visits every site infinitely often with probability zero or one. This answers four questions of Angel, Holmes and Ram\'irez.
+The lower bound comes from an estimate for walks on $\ZZ^d$ with any two symmetric laws of finite support, one for the first departure from a site and one for the later departures. For the three-dimensional walk whose first departures are planar and whose later departures are vertical it gives $R_t\ge c\,t/\log t$, and if the roles are exchanged it gives $R_t\ge c\,t/\log\log t$. If the later steps are those of simple random walk in at least three coordinates, the range is at least of order $t$.
+\end{abstract}
+
+\noindent\emph{2020 Mathematics Subject Classification.} 60K35, 60G50, 60G42.
+
+\noindent\emph{Keywords.} Excited random walk, self-interacting random walk, range, zero--one law, martingale.
+
+\section{Introduction}\label{sec:intro}
+We prove upper and lower bounds for the number of sites visited by a self-interacting walk in the plane, and a zero--one law for its recurrence. We first describe the walk and what was known.
+
+\subsection{The walk and the questions}
+Let $Z=(Z_n)_{n\ge0}$ be the following walk on $\ZZ^2$, started at the origin. When the walk leaves a site for the first time it steps to the left or to the right, with probability $\frac12$ each. On every later departure from that site it steps up or down, with probability $\frac12$ each. This is one of the balanced excited random walks of Benjamini, Kozma and Schapira~\cite{BKS}.
+In their notation, extended by Camarena, Panizo and Ram\'irez~\cite{CPR}, the walk $M(d,d_1,d_2)$ on $\ZZ^d$ takes a step of simple random walk in the first $d_1$ coordinates on the first departure from a site and a step of simple random walk in the last $d_2$ coordinates on later departures, where $d_1+d_2\ge d$. The walk above is $M(2,1,1)$. Every step has conditional mean zero, but its law depends on the whole past.
+
+Benjamini, Kozma and Schapira expect that $M(2,1,1)$ is recurrent. The question whether some site is visited infinitely often with positive probability is Question~2.27 in the book of Lyons and Peres~\cite{LP}, and it is open. Angel, Holmes and Ram\'irez~\cite{AHR} proved the first results on this walk. (They exchange the two axes.) Let $D$ be the set of sites visited infinitely often, and
+\[
+ R_t=\#\{Z_0,\dots,Z_t\}
+\]
+the number of sites visited by time $t$. They show that almost surely $D=\emptyset$ or $D=\ZZ^2$ \cite[Theorem 1.1]{AHR}, that $R_t\ge t^{4/7}/(\log t)^2$ with probability tending to one, and that $\EE R_t=O(t/\sqrt{\log\log t})$ \cite[Theorems 1.5 and 4.2]{AHR}. They ask the following.
+\begin{itemize}
+\item Is $\PP(D=\ZZ^2)\in\{0,1\}$? \cite[Open Problem 1.2]{AHR}
+\item Does $\log R_t/\log t$ converge in probability to a constant $\alpha$? Simulations suggested $\alpha\approx0.78$. \cite[Open Problem 1.3]{AHR}
+\item Is there $\alpha<1$ with $\PP(R_t>t^\alpha)\to0$? \cite[Open Problem 1.7]{AHR}
+\item Is there $\alpha>4/7$ with $\PP(R_t\ge t^\alpha)\to1$? \cite[Open Problem 1.8]{AHR}
+\end{itemize}
+
+\subsection{Results}
+The first two theorems concern the walk in the plane, and the other two concern the lower bound for more general walks.
+\begin{theorem}\label{thm:zo}
+For the walk $M(2,1,1)$ either $\PP(D=\emptyset)=1$ or $\PP(D=\ZZ^2)=1$.
+\end{theorem}
+
+\begin{theorem}\label{thm:plane}
+There are constants $c,C>0$ such that the range of $M(2,1,1)$ satisfies, almost surely for all sufficiently large $t$,
+\[
+ \frac{c\,t}{(\log t)^2(\log\log t)^3}\le R_t\le\frac{C\,t}{\log\log t}.
+\]
+The constants $c$, $C$ are absolute. Moreover, for all integers $t\ge2$ and real $x\ge1$, with $L=\log(2+t)$,
+\begin{equation}\label{eq:planetail}
+ \PP\Bigl(R_t<\frac{c\,t}{L(L+x)^2}\Bigr)\le C e^{-x}.
+\end{equation}
+\end{theorem}
+
+So the exponent in Open Problem 1.3 exists and equals one, the answer to Open Problem 1.7 is no, and the answer to Open Problem 1.8 is yes, for every $\alpha<1$. An exponent $0.78$ in simulations does not contradict this: the function $t/(\log t)^\gamma$ has slope $1-\gamma/\log t$ on a logarithmic scale, and for $\gamma=3$ this is $0.78$ at $t\approx10^6$, for $\gamma=2$ at $t\approx10^4$. The true power of the logarithm is not known to us. In a simulation of $60$ walks the mean of $R_t(\log t)^2/t$ was between $15.5$ and $16.6$ at each of the times $t=2^{12},2^{13},\dots,2^{20}$, with a standard error of about $0.4$. Over the same times the mean of $R_t(\log t)/t$ fell from $1.90$ to $1.18$ and the mean of $R_t(\log t)^3/t$ rose from $131$ to $227$. This suggests the order $t/(\log t)^2$, but at such times a constant added to $\log t$ changes the fitted power, so it is weak evidence.
+
+The lower bound starts from a general estimate. Let $\mu$ and $\nu$ be probability measures on $\ZZ^d$ with finite support, symmetric under $z\mapsto-z$. Consider the walk that takes a step of law $\mu$ on the first departure from each site and a step of law $\nu$ on every later departure. Put
+\[
+ a(k)=1-\sum_\xi\mu(\xi)\cos(k\cdot\xi),\qquad b(k)=1-\sum_\xi\nu(\xi)\cos(k\cdot\xi),\qquad k\in\TT^d=[-\pi,\pi]^d,
+\]
+and for $0<\theta\le1$ and $0<m\le1$ let
+\begin{equation}\label{eq:I}
+ I(\theta,m)=\int_{\TT^d}\frac{dk}{m+\theta a(k)+b(k)},
+\end{equation}
+where $dk$ is normalised to total mass one.
+
+\begin{theorem}\label{thm:gen}
+There are $c,C>0$, depending only on $\mu$ and $\nu$, with the following property. Let $t\ge2$ be an integer, $x\ge1$, $L=\log(2+t)$, and let $\theta\in(0,1]$ satisfy $\theta\,I(\theta,1/t)\,(L+x)\le c$. Then
+\[
+ \PP\Bigl(R_t<\frac{c\,t}{x\,I(\theta,1/t)}\Bigr)\le Ce^{-x}.
+\]
+\end{theorem}
+
+For $M(2,1,1)$ one has $I(\theta,1/t)\le CL/\sqrt\theta$, and $\theta$ of order $L^{-2}(L+x)^{-2}$ gives the bound $ct/(xL^2(L+x))$ for the range. This already shows that the exponent is one. A sharper form of two steps of the proof removes the factor $x$, and we carry this out for the walks $M(d,d_1,d_2)$.
+
+\begin{theorem}\label{thm:three}
+Let $d\ge3$ and $1\le d_1,d_2\le d$ with $d_1+d_2\ge d$. There is $c>0$, depending on $d$, $d_1$, $d_2$, such that almost surely for all sufficiently large $t$ the range of $M(d,d_1,d_2)$ satisfies
+\[
+ R_t\ge\frac{c\,t}{\log t}\ \text{ if $d_2=1$},\qquad R_t\ge\frac{c\,t}{\log\log t}\ \text{ if $d_2=2$},\qquad R_t\ge c\,t\ \text{ if $d_2\ge3$}.
+\]
+\end{theorem}
+
+Peres and Qin~\cite{PQ} proved that $M(3,2,1)$ and $M(3,3,1)$ are transient, and that their range is almost surely at least $c\,t(\log t)^{-3/2}(\log\log t)^{-3}$ for large $t$ \cite[Proposition 1.2]{PQ}. For $M(3,1,2)$, which is transient by Peres, Schapira and Sousi~\cite{PSS}, they derive the bound $ct/\log t$ from the range of planar simple random walk. For $M(4,2,2)$ Benjamini, Kozma and Schapira show that the range is at least $ct/(\log t)^2$ with high probability \cite[Lemma 1]{BKS}. \Cref{thm:three} improves these bounds. We do not know whether the range is linear when $d_2\le2$. For $d_2\ge3$ the bound is of the right order, since $R_t\le t+1$. If $d_1+d_2=d$, or if $d_1=d$, this case also follows from the law of large numbers for the range of simple random walk.
+
+\subsection{Ideas and related work}
+\emph{The lower bound.} Let $h(z)$ and $v(z)$ be the numbers of first and of later departures from $z$. A later departure takes place only where a first one took place before, so $\sum_zh(z)v(z)$ is the number of all later departures. Most of the steps are of this kind if the range is small. On the other hand $h$ is at most one, and the discrete equation $\Delta_\mu h+\Delta_\nu v=\text{noise}$ holds, because each step changes the position by a martingale difference. If the noise were zero, the Fourier transforms would satisfy
+$a\hat h=-b\hat v$, so $\re\overline{\hat h}\hat v\le0$, and the sum could not be large. So the overlap of $h$ and $v$ is due to the noise, and the noise is small because the sites of the first departures are distinct. The proof measures this with the resolvent $(m+\theta a+b)^{-1}$, where the weight $\theta$ is small. The arguments in \cite{AHR} and \cite{PQ} for lower bounds are different: they count departures column by column.
+
+The noise enters through a random field $F$ on $\ZZ^d$, and the general estimate uses the maximum of $F$ over all sites that the walk can reach. In the plane we show that the sites where $F$ is close to its maximum contribute little to $\sum_zv(z)F(z)$, which is the sum in which $F$ enters the estimate. This is done in \cref{sec:twologs} with a Calder\'on--Zygmund decomposition, and it replaces one factor $\log t$ by a power of $\log\log t$.
+
+\emph{The upper bound} follows \cite{AHR}. There it is shown that the time axis of a one-dimensional simple random walk is almost covered by intervals on which the walk moves unusually little. On such an interval the horizontal walk stays in few columns, and since the sites of first departures are distinct, the vertical coordinate has to move far. We charge to such an interval the square of the vertical displacement, which is the time the vertical walk needs, and this gives $\log\log t$ in place of its square root.
+
+\emph{The zero--one law} uses stacks of instructions, as in \cite[Section 2]{AHR}. \Cref{fig:swap} shows the changes that are used. Two walks whose instructions differ in finitely many places, in such a way that every site receives the same number of arrows, are both recurrent or both not. An exchange of two horizontal instructions in the same column can be balanced by finitely many changes of vertical instructions in the neighbouring columns, and then the argument of Hewitt and Savage applies. The effect of finite changes on recurrence was studied for rotor walks by Angel and Holroyd~\cite{AH}.
+
+For $M(2,1,2)$ Qin~\cite{Qin} proved recurrence and $R_t\sim\pi t/\log t$. The remaining overlapping walks in dimension at least three are treated in \cite{CPR,PQ,Qin2}. For the excited random walk with a drift see Benjamini and Wilson~\cite{BW} and the survey of Kosygina and Zerner~\cite{KZ}.
+
+Throughout, $c,C$ are positive constants that may change from line to line and depend only on the walk, and $L=\log(2+t)$. Symbols are listed on the last page.
+
+\section{The occupation identity and the proof of \texorpdfstring{\cref{thm:gen}}{Theorem 3}}\label{sec:gen}
+
+\subsection{Set-up}\label{sec:setup}
+Let $\mu,\nu$ be as in \cref{thm:gen}, and let $Z$ be the walk, $\cF_n$ its history up to time $n$. Fix an integer $1\le r\le t/2$. Let $T$ be the time just after the $r$-th first departure, or $t$, whichever is smaller. For a site $z$ let $H(z)$ and $V(z)$ be the numbers of first and of later departures from $z$ before time $T$. Then $H(z)\in\{0,1\}$, $\sum_zH(z)\le r$, $V(z)=0$ where $H(z)=0$, and
+$B:=\sum_zV(z)\le t$. The number of first departures before time $t$ is at most $R_t$. So on the event $\{R_t<r\}$ we have $T=t$ and
+\begin{equation}\label{eq:B}
+ B\ge t-r\ge t/2 .
+\end{equation}
+
+Put $e_z(k)=e^{ik\cdot z}$, $h=\sum_zH(z)e_z$ and $v=\sum_zV(z)e_z$. Then $|h|\le r$, $|v|\le t$, and by Parseval's identity
+\begin{equation}\label{eq:pars}
+ \int|h|^2=\sum_zH(z)^2\le r,\qquad \int\re(\bar h v)=\sum_zH(z)V(z)=B .
+\end{equation}
+Integrals are over $\TT^d$ with respect to $dk$.
+
+If the $j$-th step starts at $z$ and has the value $\xi$, then
+\[
+ e_{z+\xi}-e_z=e_z\,(e^{ik\cdot\xi}-1)=-a\,e_z+\sqrt a\,\phi_\xi\,e_z,\qquad \phi_\xi(k)=\frac{e^{ik\cdot\xi}-1+a(k)}{\sqrt{a(k)}},
+\]
+for a first departure, and the same holds with $b$ and $\psi_\xi=(e^{ik\cdot\xi}-1+b)/\sqrt b$ for a later one. We put $\phi_\xi=0$ where $a=0$; there $e^{ik\cdot\xi}=1$ for all $\xi$ in the support of $\mu$, so the identity remains true. Since $|e^{ik\cdot\xi}-1|^2=2(1-\cos k\cdot\xi)\le 2a/\mu(\xi)$ and $a\le2$, we have
+\begin{equation}\label{eq:phi}
+ |\phi_\xi|\le C,\quad|\psi_\xi|\le C,\qquad \sum_\xi\mu(\xi)\phi_\xi=0,\quad\sum_\xi\nu(\xi)\psi_\xi=0 ,
+\end{equation}
+because $a$ and $b$ are real by symmetry. Let $S_H=\sum e_{z_j}\phi_{\xi_j}$ over the first departures before $T$, and $S_V=\sum e_{z_j}\psi_{\xi_j}$ over the later ones. For fixed $k$ these are stopped martingales with bounded increments. Adding the steps up to time $T$ we obtain
+\begin{equation}\label{eq:tele}
+ a\,h+b\,v=\sqrt a\,S_H+\sqrt b\,S_V+E,\qquad |E|=|e_{Z_0}-e_{Z_T}|\le2 .
+\end{equation}
+
+\subsection{The identity}\label{sec:identity}
+Let $G=(m+\theta a+b)^{-1}$ and $I=\int G=I(\theta,m)$. Then
+\[
+ \re\bigl[(\bar h+\theta\bar v)(ah+bv)\bigr]=a|h|^2+\theta b|v|^2+(\theta a+b)\re(\bar hv),
+\]
+and multiplication by $G$ gives
+\begin{equation}\label{eq:id}
+ \re(\bar hv)=G\re\bigl[(\bar h+\theta\bar v)(ah+bv)\bigr]-G\bigl(a|h|^2+\theta b|v|^2\bigr)+mG\re(\bar hv).
+\end{equation}
+We insert \eqref{eq:tele} and integrate. The products $\bar h\sqrt aS_H$ and $\theta\bar v\sqrt bS_V$ are estimated with the negative terms: $\sqrt a|h||S_H|-a|h|^2\le\frac14|S_H|^2$, and similarly for $v$. In the product of $\bar h$ and $\sqrt bS_V$ we use the Cauchy--Schwarz inequality, \eqref{eq:pars} and $Gb\le1$. Finally $|\bar h+\theta\bar v|\,|E|\le2(r+\theta t)$. With
+\[
+ E_H=\int G|S_H|^2,\qquad E_V=\int G|S_V|^2,\qquad F(z)=\re\,\theta\int G\sqrt a\,S_H\,\overline{e_z}
+\]
+this gives
+\begin{equation}\label{eq:main}
+ B\le 2(r+\theta t)I+\tfrac14E_H+\tfrac\theta4E_V+\sqrt{rE_V}+\sum_zV(z)F(z)+m\int G|h||v| .
+\end{equation}
+
+\subsection{The field \texorpdfstring{$F$}{F}}\label{sec:field}
+\begin{lemma}\label{lem:field}
+There is $C$ such that for all $0<\theta,m\le1$, $x\ge1$ and $1\le r\le t/2$, with probability at least $1-Ce^{-x}$,
+\[
+ \sum_zV(z)F(z)\le C\,B\,\sqrt{\theta I(L+x)} .
+\]
+\end{lemma}
+\begin{proof}
+Let $\Psi(w,\xi)=\theta\int G\sqrt a\,\phi_\xi\,\overline{e_w}$. Then $F(z)$ is the sum of $\re\Psi(z-z_j,\xi_j)$ over the first departures $j$ before $T$. Fix $z$. By \eqref{eq:phi} the summands are martingale differences, and the $j$-th is bounded by $\max_\xi|\Psi(z-z_j,\xi)|$, which is known before the step. The sites $z_j$ are distinct, so by Parseval's identity
+\[
+ \sum_j\max_\xi|\Psi(z-z_j,\xi)|^2\le\sum_\xi\sum_w|\Psi(w,\xi)|^2=\sum_\xi\theta^2\int G^2a|\phi_\xi|^2\le C\theta\int G=C\theta I,
+\]
+where we used $\theta aG\le1$. The Azuma--Hoeffding inequality gives $\PP(F(z)>C\sqrt{\theta I(L+x)})\le e^{-(d+1)L-x}$ for a suitable $C$. There are at most $C(2+t)^d$ sites that the walk can reach before time $t$, and $V$ vanishes elsewhere.
+\end{proof}
+This is the place where it matters that a site has only one first departure. The lemma makes no assumption on the dependence between $V$ and $F$.
+
+\subsection{Proof of \texorpdfstring{\cref{thm:gen}}{Theorem 3}}\label{sec:proofgen}
+Take $m=1/t$. At fixed $k$ the variable $S_H(k)$ is a martingale with at most $r$ bounded increments, so $\EE\exp(c|S_H(k)|^2/r)\le C$ by the Azuma--Hoeffding inequality. By Jensen's inequality for the probability measure $I^{-1}G\,dk$,
+\[
+ \EE\exp\Bigl(\frac{c\,E_H}{rI}\Bigr)\le\int\frac GI\,\EE\exp\Bigl(\frac{c|S_H|^2}{r}\Bigr)\le C .
+\]
+The same holds for $E_V$ with $t$ in place of $r$. So, outside an event of probability $Ce^{-x}$, we have $E_H\le CrxI$ and $E_V\le CtxI$ and the inequality in \cref{lem:field}. The last term in \eqref{eq:main} is at most $t^{-1}\cdot rt\cdot I=rI$. Hence
+\begin{equation}\label{eq:simple}
+ B\le C\Bigl[(r+\theta t)xI+\sqrt{rtxI}\Bigr]+C\,B\sqrt{\theta I(L+x)} .
+\end{equation}
+Suppose $\theta I(L+x)\le c_1$ and $r\le c_1t/(xI)$. Then $\theta txI\le c_1t$, and the right-hand side of \eqref{eq:simple} is at most $C(2c_1+\sqrt{c_1})t+C\sqrt{c_1}\,t$, which is less than $t/2$ if $c_1$ is small. By \eqref{eq:B} the event $R_t<r$ is then contained in the exceptional event. Let $r_0=c\,t/(xI)$ with $c=c_1/2$. If $r_0\le1$ then $\{R_t<r_0\}$ is empty. Otherwise take $r=\lceil r_0\rceil\le2r_0$. Since $m+\theta a+b\le5$ we have $I\ge\frac15$. As $x\ge1$, it follows that $r\le t/2$ if $c_1$ is small. \qed
+
+\section{Sharper lower bounds}\label{sec:sharp}
+In the last proof the energies $E_H$ and $E_V$ were estimated at each frequency separately, and this costs a factor $x$. Here we use that the vectors that make up $S_H$ and $S_V$ have many different directions.
+
+\subsection{A bound for vector martingales}\label{sec:mix}
+\begin{lemma}\label{lem:mix}
+Let $w_1,\dots,w_n$ be random vectors in a finite-dimensional real Hilbert space, adapted to a filtration $(\cG_j)$, with $\EE[w_j\mid\cG_{j-1}]=0$. Let $Q_j$ be positive semidefinite operators such that $Q_j$ is $\cG_{j-1}$-measurable and $\langle u,w_j\rangle^2\le\langle u,Q_ju\rangle$ for every $u$. Put $S=\sum w_j$ and $Q=\sum Q_j$, and suppose that $\tr Q\le D$ always. Then for all $\lambda,x>0$
+\[
+ \PP\bigl(\|S\|^2>2D+4\lambda x,\ \|Q\|\le\lambda\bigr)\le e^{-x}.
+\]
+\end{lemma}
+\begin{proof}
+A centred variable with values in $[-M,M]$ satisfies $\EE e^{Y}\le e^{M^2/2}$, so $\EE\exp(\langle u,S\rangle-\frac12\langle u,Qu\rangle)\le1$ for every $u$. We integrate over a Gaussian vector $u$ with mean zero and covariance $\lambda^{-1}\mathrm{Id}$, independent of everything else. This is the method of mixtures; see \cite{dlP}. The result is
+\[
+ \EE\Bigl[\det(1+Q/\lambda)^{-1/2}\exp\bigl(\tfrac12\langle S,(\lambda+Q)^{-1}S\rangle\bigr)\Bigr]\le1 .
+\]
+On the event in the lemma $\log\det(1+Q/\lambda)\le D/\lambda$ and $\langle S,(\lambda+Q)^{-1}S\rangle\ge\|S\|^2/(2\lambda)$. So the variable in brackets is at least $\exp(\|S\|^2/(4\lambda)-D/(2\lambda))>e^x$, and Markov's inequality finishes the proof.
+\end{proof}
+
+Let $g(z)=\int G\,\overline{e_z}$. Because $G=(m+\theta+1-\theta\hat\mu-\hat\nu)^{-1}$ with $\hat\mu=1-a$, $\hat\nu=1-b$ is a convergent series in powers of $\theta\hat\mu+\hat\nu$ with positive coefficients, $g\ge0$. Put
+\begin{equation}\label{eq:Lambda}
+ \Gamma=\max_z\sum_{z'}g(z-z')V(z') .
+\end{equation}
+
+\begin{lemma}\label{lem:energy}
+For all $0<\theta\le1$, $0<m\le1$, $\Lambda>0$, $x\ge1$ and $1\le r\le t/2$,
+\[
+ \PP\bigl(E_H>C(rI+x/m)\bigr)\le e^{-x},\qquad \PP\bigl(E_V>C(tI+x\Lambda),\ \Gamma\le\Lambda\bigr)\le e^{-x}.
+\]
+\end{lemma}
+\begin{proof}
+We regard $L^2(\TT^d)$ as a real Hilbert space with the scalar product $\re\int f\bar g$. We have $E_H=\|S\|^2$ with $S=\sum w_j$ and $w_j=\sqrt G\,\phi_{\xi_j}e_{z_j}$ over the first departures before $T$. All vectors lie in the span of finitely many. Let $Q_j=\sum_\xi q_{z_j,\xi}\otimes q_{z_j,\xi}$ with $q_{z,\xi}=\sqrt G\,\phi_\xi e_z$, where $\xi$ runs over the support of $\mu$. Then $\langle u,w_j\rangle^2\le\langle u,Q_ju\rangle$ and $\tr Q\le CrI$. Since the sites $z_j$ are distinct, Bessel's inequality gives for each $\xi$
+\[
+ \sum_j\langle u,q_{z_j,\xi}\rangle^2\le\sum_z\Bigl|\int\sqrt G\,\overline{\phi_\xi}\,u\,\overline{e_z}\Bigr|^2=\int G|\phi_\xi|^2|u|^2\le\frac Cm\|u\|^2 .
+\]
+So $\|Q\|\le C/m$, and \cref{lem:mix} proves the first inequality. For the second we use $\sqrt G\,\psi_\xi e_z$ in the same way. The trace is at most $CtI$. For the norm,
+\[
+ \langle u,Qu\rangle\le\sum_\xi\sum_zV(z)\Bigl|\int\sqrt G\,\overline{\psi_\xi}\,u\,\overline{e_z}\Bigr|^2\le C\,\|Q^0\|\,\|u\|^2,\qquad Q^0=\sum_zV(z)\,\sqrt G\,e_z\otimes\sqrt G\,e_z,
+\]
+because $\psi_\xi$ is bounded; here $Q^0$ acts on the complex space. The norm of $Q^0$ is the norm of the matrix $\bigl(V(z)^{1/2}g(z-z')V(z')^{1/2}\bigr)$ up to the sign of the argument of $g$, which is even. By Schur's test with the weights $V(z)^{1/2}$ this norm is at most $\Gamma$.
+\end{proof}
+
+We collect what has been proved. Let $J=\int G^2$. By Cauchy--Schwarz the last term in \eqref{eq:main} is at most $m\|h\|_2\,t\,\|G\|_2\le t\,m\sqrt{rJ}$. With \cref{lem:field,lem:energy} and $\sqrt{\alpha+\beta}\le\sqrt\alpha+\sqrt\beta$ the inequality \eqref{eq:main} becomes
+\begin{equation}\label{eq:master}
+\begin{aligned}
+ \frac Bt\le C\biggl[&\Bigl(\frac rt+\theta\Bigr)I+\frac x{mt}+\frac{\theta x\Lambda}t+\sqrt{\frac rt\,I}+\sqrt{\frac{r\,x\Lambda}{t^2}}+m\sqrt{rJ}+\sqrt{\theta I(L+x)}\biggr],
+\end{aligned}
+\end{equation}
+outside an event of probability at most $Ce^{-x}+\PP(\Gamma>\Lambda)$. If every term in the brackets is smaller than a certain constant, then $B<t/2$, and by \eqref{eq:B} we get $\PP(R_t<r)\le Ce^{-x}+\PP(\Gamma>\Lambda)$.
+
+\subsection{The walks \texorpdfstring{$M(d,d_1,d_2)$}{M(d,d1,d2)}}\label{sec:M}
+Write $k=(u,s)$, where $s$ stands for the last $d_2$ coordinates and $u$ for the other $\delta:=d-d_2$ coordinates, where $\delta\ge0$. The first $\delta$ coordinates are among the first $d_1$, so
+\begin{equation}\label{eq:quad}
+ \theta a+b\ge c\,(\theta|u|^2+|s|^2) .
+\end{equation}
+
+\begin{lemma}\label{lem:Gamma}
+Let $g_*(j)=g(0,\dots,0,j)$ for $j\in\ZZ$ and $\sigma=\sum_{j}g_*(j)$. There is $C$ such that for $1\le x\le t$
+\[
+ \PP(\Gamma>\Lambda)\le Ce^{-x}\qquad\text{with}\quad \Lambda=C\sigma\sqrt{t(L+x)} .
+\]
+\end{lemma}
+\begin{proof}
+The function $g$ is the integral over $\tau\ge0$ of $e^{-m\tau}p_\tau$, where $p_\tau$ is the law at time $\tau$ of a continuous-time walk with independent coordinates, each a symmetric simple random walk with constant rate. Such a walk on $\ZZ$ has its most likely position at $0$, so $g(z)\le g_*(j)$ if $j$ is the last coordinate of $z$. Let $N(j)$ be the number of later departures before $T$ from sites with last coordinate $j$. Then
+$\Gamma\le\max_{j_0}\sum_jg_*(j_0-j)N(j)\le\sigma\max_jN(j)$.
+
+It remains to bound $N(j)$. Consider the steps of the walk that change the last coordinate. Given the past and given that a step does this, it is $+1$ or $-1$ with probability $\frac12$ each, for first and for later departures. So these steps form a simple random walk $W$ on $\ZZ$, stopped at some time not larger than $t$. After the first visit of $W$ to $j$ its visits to $j$ are those of a walk started there, and a return to the starting point takes one step more than a passage from $1$ to $0$. So the probability that $W$ returns to $j$ at least $n$ times before time $t$ is at most the probability that a simple random walk reaches $n$ before time $t$, which is at most $2e^{-n^2/(2t)}$.
+A later departure changes the last coordinate with probability $1/d_2$, whatever the past. By the Azuma--Hoeffding inequality the probability that $N(j)\ge n$ and that fewer than $n/(2d_2)$ of the first $n$ later departures from sites with last coordinate $j$ change this coordinate is at most $e^{-cn}$. Otherwise $W$ leaves $j$ at least $n/(2d_2)$ times. We take $n=\lceil C\sqrt{t(L+x)}\rceil$, which is at least $C'(L+x)$ for $x\le t$, and sum over the at most $2t+1$ possible values of $j$.
+\end{proof}
+
+We use the lemma with
+\begin{equation}\label{eq:sigma}
+ \sigma=\int_{\TT^{d-1}}G(k',0)\,dk',
+\end{equation}
+where $k'$ stands for the first $d-1$ coordinates; this is Parseval's formula for the sum of $g_*$.
+
+\begin{proof}[Proof of \eqref{eq:planetail}]
+Now $d_1=d_2=\delta=1$. By \eqref{eq:quad} and the substitution $u'=\sqrt\theta u$,
+\[
+ I\le\frac C{\sqrt\theta}\log\Bigl(2+\frac1m\Bigr),\qquad J\le\frac C{m\sqrt\theta},\qquad \sigma=\int\frac{du}{m+\theta(1-\cos u)}\le\frac C{\sqrt{m\theta}} .
+\]
+We may assume $x\le t$, since otherwise the event in \eqref{eq:planetail} is empty for small $c$. Let $\eta,\kappa,\delta_0\in(0,1)$ be constants, chosen in this order and each small in terms of the previous ones, and
+\[
+ \theta=\frac{\kappa}{L^2(L+x)^2},\qquad r=\frac{\delta_0\sqrt\theta\,t}{L+x},\qquad m=\frac{\eta\sqrt\theta}{r} .
+\]
+Here $r$ stands for an integer; if the given number is at most $1$ there is nothing to prove, and otherwise we round it up, which changes it by a factor at most $2$ and does not matter below. We check the terms in \eqref{eq:master}. First $m\sqrt{rJ}\le C\sqrt{rm/\sqrt\theta}=C\sqrt\eta$. Since $1/m=\delta_0t/(\eta(L+x))\le t/\eta$ we have $I\le C_\eta L/\sqrt\theta$. So
+\[
+ \theta I(L+x)\le C_\eta\sqrt\kappa,\qquad \frac rtI\le C_\eta\,\delta_0,\qquad\frac x{mt}=\frac{x\,r}{\eta\sqrt\theta\,t}\le\frac{\delta_0}\eta .
+\]
+The term $\theta I$ is smaller than the first of these. By \cref{lem:Gamma} and the bound for $\sigma$ we may take $\Lambda=C\sqrt{t(L+x)}/\sqrt{m\theta}$, and $m\theta=\eta\theta^{3/2}/r$ gives
+\[
+ \frac{\theta x\Lambda}t=Cx\,\theta^{1/4}\sqrt{\frac{(L+x)\,r}{\eta\,t}}=Cx\sqrt{\frac{\delta_0\theta}\eta}\le C\sqrt{\frac{\delta_0}\eta},\qquad
+ \frac{rx\Lambda}{t^2}=\frac r{\theta t}\cdot\frac{\theta x\Lambda}t\le\frac{C\,\delta_0^{3/2}}{\sqrt\eta} .
+\]
+So all terms are as small as we wish, and $r=\delta_0\sqrt\kappa\,t/(L(L+x)^2)$. For bounded $t$ the statement holds if $c$ is small.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:three}]
+We show that there is $c$ such that for all large $t$ and $1\le x\le t^{1/40}$
+\begin{equation}\label{eq:threetail}
+ \PP\Bigl(R_t<\frac{ct}{q}\Bigr)\le Ce^{-x},\qquad q=\begin{cases}L+x&(d_2=1),\\ \log(2+L+x)&(d_2=2),\\ 1&(d_2\ge3).\end{cases}
+\end{equation}
+With $x=2L$ the probabilities are summable, and the theorem follows from the Borel--Cantelli lemma. Since $d\ge3$, we have $\delta\ge2$ if $d_2=1$ and $\delta\ge1$ if $d_2=2$; for $d_2\ge3$ also $\delta=0$ is possible, and then there is no variable $u$. We integrate \eqref{eq:quad} first over $s$ and then over $u$. For $m\le\theta$ this gives
+\begin{align*}
+ d_2=1:&\quad I\le\int\frac{C\,du}{\sqrt{m+\theta|u|^2}}\le\frac C{\sqrt\theta}, & J&\le\int\frac{C\,du}{(m+\theta|u|^2)^{3/2}}\le\frac C{\theta\sqrt m},\\
+ d_2=2:&\quad I\le\int C\log\frac C{\theta|u|^2}\,du\le C\log\frac2\theta, & J&\le\int\frac{C\,du}{m+\theta|u|^2}\le\frac C{\sqrt{m\theta}},\\
+ d_2\ge3:&\quad I\le\int\frac{C\,ds}{|s|^2}\le C, & J&\le\int\frac{C\,ds}{(m+c|s|^2)^2}\le\frac C{\sqrt m} .
+\end{align*}
+The integrals for $J$ in the first two lines have the stated size for $\delta=2$ and $\delta=1$ respectively; for larger $\delta$ they are smaller or of the same size, because $m\le\theta$. For $\sigma$ we use \eqref{eq:sigma}. If $d_2=1$, then $\sigma\le\int C\,du/(m+\theta|u|^2)\le C/\sqrt{m\theta}$. If $d_2\ge2$, one of the coordinates in $s$ remains, and $\sigma\le\int C\,ds_1/(m+cs_1^2)\le C/\sqrt m$. Put
+\begin{align*}
+ d_2=1:&\quad \theta=\frac\kappa{(L+x)^2}, & r&=\frac{\delta_0t}q, & m&=\eta\Bigl(\frac\theta r\Bigr)^{2/3},\\
+ d_2=2:&\quad \theta=\frac\kappa{(L+x)\,q}, & r&=\frac{\delta_0t}q, & m&=\eta\,\theta^{1/3}r^{-2/3},\\
+ d_2\ge3:&\quad \theta=\frac\kappa{L+x}, & r&=\delta_0t, & m&=\eta\,r^{-2/3},
+\end{align*}
+with constants $\eta,\kappa,\delta_0$ chosen as before. Then $m\le\theta$ for large $t$. In each case the bound for $J$ gives $m\sqrt{rJ}\le C\eta^{3/4}$. For the terms with $I$ we have
+\[
+ \theta I(L+x)\le C\sqrt\kappa,\quad C\kappa(1+|\log\kappa|),\quad C\kappa,\qquad\quad \frac rtI\le\frac{C\delta_0}{\sqrt\kappa},\quad C(1+|\log\kappa|)\delta_0,\quad C\delta_0
+\]
+for $d_2=1$, $d_2=2$ and $d_2\ge3$, and $\theta I\le\theta I(L+x)$. The remaining terms in \eqref{eq:master} are small because of a negative power of $t$. In all cases, with constants that depend on $\eta,\kappa,\delta_0$,
+\[
+ \frac1m\le C\,t^{2/3}(L+x)^{2/3},\qquad \sigma\le C\,t^{1/3}(L+x)^{4/3},\qquad \Lambda\le C\,t^{5/6}(L+x)^{11/6} .
+\]
+So $x/(mt)\le Ct^{-1/3}(L+x)^2$, and $\theta x\Lambda/t$ and $rx\Lambda/t^2$ are at most $C\,t^{-1/6}(L+x)^{17/6}$. For $x\le t^{1/40}$ these bounds tend to zero.
+\end{proof}
+
+With $x=2L$ and the Borel--Cantelli lemma, \eqref{eq:planetail} gives $R_t\ge ct/(\log t)^3$ for all large $t$, almost surely. The next section improves this.
+
+\section{A better lower bound in the plane}\label{sec:twologs}
+In this section $Z$ is the walk $M(2,1,1)$, $k=(u,s)$, $a=1-\cos u$ and $b=1-\cos s$. We prove the lower bound in \cref{thm:plane}.
+
+In \cref{sec:sharp} the sum $\sum VF$ was estimated by $B\max F$, and the maximum over all sites costs a factor $L$. At most sites $F$ is much smaller than its maximum. The sites where $F$ is large matter only if $V$ is concentrated on them, and the term $\theta b|v|^2$ in \eqref{eq:id}, which we have not used fully so far, limits such a concentration, except for functions $V$ that vary slowly in the vertical direction. For those only a small part of $F$ is relevant.
+
+\subsection{Parameters}
+Let $\ell=\log(2+L)$. Let $\eta,\kappa,\delta_0\in(0,1)$ be constants, chosen in this order and each small in terms of the previous ones, and
+\begin{equation}\label{eq:par2}
+ \alpha=\sqrt\theta=\frac{\kappa}{L\ell^3},\qquad r=\frac{\delta_0\alpha t}{L},\qquad m=\frac{\eta\alpha}{r},\qquad \rho=\frac1L,\qquad \beta=\rho\alpha .
+\end{equation}
+We take $t$ large, and round $r$ up to an integer. Since $1/m\le t/\eta$, we have $\theta I\le C_\eta\alpha L=C_\eta\kappa\ell^{-3}$. Constants $C$ do not depend on $\kappa,\delta_0$ unless this is indicated. Note that $\beta\ge L^{-3}$ and $m\le\beta^2$ for large $t$.
+
+If in the proof of \eqref{eq:main} we keep half of the term $\theta Gb|v|^2$, then we obtain
+\begin{equation}\label{eq:main2}
+ B+\frac\theta2\int Gb|v|^2\le 2(r+\theta t)I+\tfrac14E_H+\tfrac\theta2E_V+\sqrt{rE_V}+m\int G|h||v|+\sum_zV(z)F(z).
+\end{equation}
+We apply \cref{lem:energy,lem:Gamma} with $x=L$. As in the proof of \eqref{eq:planetail}, all terms on the right except the last one are together at most $\eps t$, outside an event of probability $C/t$, where $\eps$ is as small as we wish:
+\[
+ \frac rtI\le C_\eta\delta_0,\quad \frac{L}{mt}\le\frac{\delta_0}{\eta},\quad \frac{\theta L\Lambda}{t}\le C\alpha L\sqrt{\frac{\delta_0}{\eta}},\quad \frac{rL\Lambda}{t^2}=\frac{r}{\theta t}\cdot\frac{\theta L\Lambda}{t}\le C\delta_0\sqrt{\frac{\delta_0}{\eta}},\quad m\sqrt{rJ}\le C\sqrt\eta .
+\]
+In particular $E_H\le Ct$ on this event. It remains to estimate $\sum VF$.
+
+\subsection{A cut-off}
+Let $\omega_1:[0,\infty]\to[0,1]$ be smooth, $\omega_1=0$ on $[0,1]$ and $\omega_1=1$ on $[2,\infty]$, and
+\[
+ \omega(k)=\omega_1\Bigl(\frac{b}{\rho^2\theta a}\Bigr)\,\omega_1\Bigl(\frac bm\Bigr),
+\]
+where the first factor is $1$ if $a=0<b$, and $\omega=0$ if $b=0$. For a function $f$ on $\ZZ^2$ let $\omega f$ be the function obtained by multiplying the Fourier transform by $\omega$. Since $\omega$ is real and even in $u$ and $s$, real functions stay real, and
+\begin{equation}\label{eq:split}
+ \sum VF=\sum V\,(1-\omega^2)F+\sum(\omega V)(\omega F).
+\end{equation}
+
+\begin{lemma}\label{lem:deep}
+With probability at least $1-C/t$ we have $\sum V(1-\omega^2)F\le C_\eta\sqrt\kappa\,t$, and $|\omega F|\le C\sqrt L$ at all sites of any given set of at most $t^3$ sites.
+\end{lemma}
+\begin{proof}
+The proof of \cref{lem:field} applies to $(1-\omega^2)F$ and to $\omega F$, with the additional factor $1-\omega^2$ or $\omega$ in the kernel. For $\omega F$ the sum of the squares of the bounds is again at most $C\theta I\le C$. For $(1-\omega^2)F$ it is at most $C\theta\int G$ over the set where $b\le2\rho^2\theta a$ or $b\le2m$. There $|s|\le C\beta|u|$ or $|s|\le C\sqrt m$, and
+\[
+ \theta\int_{|s|\le C\beta|u|}G\le\int\frac{C\theta\beta|u|\,du}{m+\theta u^2}\le C\beta\log\frac1m\le C_\eta\,\beta L,\qquad
+ \theta\int_{|s|\le C\sqrt m}G\le\int\frac{C\theta\sqrt m\,du}{m+\theta u^2}\le C\alpha .
+\]
+Here $\beta L=\alpha$ and $\alpha L\le\kappa$. So the maximum of $(1-\omega^2)F$ over the sites that the walk can reach is at most $C_\eta\sqrt{\alpha L}\le C_\eta\sqrt{\kappa}$, outside an event of probability $C/t$.
+\end{proof}
+Recall that $\eta$ was chosen before $\kappa$.
+
+\begin{lemma}\label{lem:kernel}
+Let $|z|_\beta=|x|+\beta|y|$ for $z=(x,y)$. The operator $1-\omega$ is the convolution with a kernel $\zeta$ on $\ZZ^2$, and for all $z\neq0$, all $w>0$ and all $z'$ with $|z'|_\beta\le w$,
+\[
+ |\zeta(z)|\le\frac{C\beta}{|z|_\beta^2},\qquad \sum_{|z|_\beta\ge2w}|\zeta(z-z')-\zeta(z)|\le C .
+\]
+On $\ell^p(\ZZ^2)$ with $1<p\le2$ the norm of $\omega$ is at most $C/(p-1)$. The constants do not depend on $t$.
+\end{lemma}
+\begin{proof}
+Put $s'=s/\beta$ and $\mathsf d=|u|+|s'|$. On the support of $1-\omega$ we have $|s'|\le C|u|$ or $|s'|\le C\sqrt m/\beta\le C$, so $\mathsf d\le C$. Moreover
+\begin{equation}\label{eq:symbol}
+ |\partial_u^i\partial_{s'}^j\omega|\le C_{ij}\mathsf d^{-i-j}.
+\end{equation}
+Indeed the derivatives of the first factor vanish unless $b$ is between $\beta^2a$ and $2\beta^2a$, where $|s'|$ and $|u|$ are of the same order; there $a$ is a smooth function of $u$, bounded below by $cu^2$. Those of the second factor vanish unless $|s|$ is of order $\sqrt m$, and on the support of the first factor $|u|\le C|s'|$, so $\mathsf d$ is of order $|s'|$.
+
+We decompose $1-\omega$ with a smooth partition of unity into pieces where $\mathsf d$ is of order $2^{-i}$, $i\ge-C$. By \eqref{eq:symbol} and partial integration the kernel $\zeta_i$ of the $i$-th piece satisfies
+\[
+ |\zeta_i(z)|\le\frac{C\beta2^{-2i}}{(1+2^{-i}|z|_\beta)^4},\qquad |\zeta_i(z-z')-\zeta_i(z)|\le\frac{C\beta2^{-2i}\,2^{-i}|z'|_\beta}{(1+2^{-i}|z|_\beta)^{4}}\quad(|z|_\beta\ge2|z'|_\beta).
+\]
+The factor $\beta$ comes from $ds=\beta\,ds'$. For the difference one goes from $z$ to $z-z'$ by unit steps, and a unit step multiplies the symbol by $e^{iu}-1$ or $e^{is}-1$. Summation over $i$ gives the first claim. There are at most $CW^2/\beta$ sites with $|z|_\beta\le W$, for $W\ge1$, and $2^i\ge c$. So the sum over $|z|_\beta\ge2w$ of the second bound is at most $C2^{-i}w$, and if $w\ge2^i$ the sum of $|\zeta_i(z-z')|+|\zeta_i(z)|$ is at most $C(2^{-i}w)^{-2}$. The sum over $i$ of the smaller of the two is bounded; for $w<c$ only the first is needed. The operator $\omega$ is bounded on $\ell^2$ with norm at most $1$, and away from $0$ its kernel is $-\zeta$. The Calder\'on--Zygmund decomposition with the dyadic blocks defined below, which include the single sites, shows that $\omega$ is of weak type $(1,1)$ with a constant that does not depend on $t$; the argument is the usual one \cite[Chapter I]{Stein}. Interpolation gives the bound on $\ell^p$.
+\end{proof}
+
+\subsection{The remaining sum}
+Let $\mathfrak B$ be the set of sites with $|z|_\beta\le2W$, where $W^2=\beta tL^{12}$. It has at most $CtL^{12}$ sites. The walk makes at most $r$ horizontal and at most $t$ vertical steps before $T$, so outside an event of probability $C/t$ its sites satisfy $|x|\le C\sqrt{rL}$ and $|y|\le C\sqrt{tL}$, and then $|z|_\beta\le W$ since $r\le\beta t$ and $\beta\le1$. We assume this.
+
+\emph{Outside $\mathfrak B$.} There $\omega V=-\zeta*V$, so $|\omega V(z)|\le C\beta t/|z|_\beta^2$, and
+\[
+ \sum_{z\notin\mathfrak B}|\omega V|^2\le C\beta^2t^2\cdot\frac1{\beta W^2}=\frac{Ct}{L^{12}} .
+\]
+On the other hand $\sum|\omega F|^2\le\theta^2\int G^2a|S_H|^2\le\theta E_H\le Ct$. So this part of the last sum in \eqref{eq:split} is at most $CtL^{-6}$.
+
+\emph{The norm of $\omega V$.} Where $\omega\ne0$ we have $b\ge m$ and $b\ge\rho^2\theta a$, hence $1/G\le(2+\rho^{-2})b$ and $Gb\ge\rho^2/3$. So $\frac\theta2\int Gb|v|^2\ge\frac16\theta\rho^2\sum|\omega V|^2\ge L^{-5}\sum|\omega V|^2$ for large $t$. By \cref{lem:field} with $x=L$ the right-hand side of \eqref{eq:main2} is at most $Ct\sqrt L$. We conclude that
+\begin{equation}\label{eq:l2}
+ \sum|\omega V|^2\le tL^{6}.
+\end{equation}
+
+\emph{Where $\omega F$ is large.} Let $\lambda=C_1\sqrt{\theta I\ell}$. For fixed $z$ the Azuma--Hoeffding inequality gives $\PP(|\omega F(z)|>y)\le2\exp(-cy^2/(\theta I))$. If $C_1$ is large, the expected value of $\sum_{\mathfrak B}(|\omega F|-\lambda)_+^2$ is therefore at most $tL^{-20}$, and outside an event of probability $L^{-2}$ this sum is at most $tL^{-18}$. With \eqref{eq:l2} we obtain for every set $\mathcal S\subset\mathfrak B$
+\begin{equation}\label{eq:trunc}
+ \sum_{\mathcal S}|\omega V||\omega F|\le\lambda\sum_{\mathcal S}|\omega V|+tL^{-6}.
+\end{equation}
+
+\emph{The decomposition of $V$.} Let $n_0$ be the power of $2$ with $1/\beta\le n_0<2/\beta$. A dyadic block is a product of a dyadic interval of length $2^i$ and one of length $2^in_0$ with $i\ge0$, or a product of a single point and a dyadic interval of length $2^j\le n_0$, $j\ge0$. So every block that is not a single site is divided into two or four smaller ones. Let $M_0=L^{8}$, and let $\{Q\}$ be the maximal dyadic blocks on which the mean of $V$ is larger than $M_0$. They are disjoint, and their union has at most $t/M_0$ sites. The mean of $V$ on $Q$ is at most $4M_0$, by maximality. Let $V_0$ be equal to this mean on $Q$ and equal to $V$ outside the blocks $Q$, and $V=V_0+\sum_Qb_Q$. Then $\sum b_Q=0$ and $\sum_Q\sum|b_Q|\le2t$. Since single sites are blocks, $V\le M_0$ outside the blocks $Q$. So $0\le V_0\le4M_0\le L^{12}$ for large $t$, and $\sum V_0\le t$. Let $O$ be the union of the sets of sites with $|z-z_Q|_\beta\le C_2w_Q$, where $z_Q\in Q$ and $w_Q$ is $\beta$ times the number of points in the vertical side of $Q$. A block with horizontal side $2^i\ge2$ has $w_Q\ge2^i$, so $|z-z_Q|_\beta\le2w_Q$ for $z\in Q$. We take $C_2=4$. Then $O$ contains the blocks $Q$, has at most $Ct/M_0$ sites, and by \cref{lem:kernel}
+\[
+ \sum_{z\notin O}|\omega b_Q(z)|\le\sum_{z\notin O}\sum_{z'}|\zeta(z-z')-\zeta(z-z_Q)||b_Q(z')|\le C\sum|b_Q| .
+\]
+For $V_0$ we take $p=1+1/\ell$. By H\"older's inequality and \cref{lem:kernel}
+\[
+ \sum_{\mathfrak B}|\omega V_0|\le|\mathfrak B|^{1-1/p}\,C\ell\,\|V_0\|_p\le C\ell\,(CtL^{12})^{1-1/p}\,(L^{12(p-1)}t)^{1/p}\le C\ell\,t,
+\]
+since $L^{1/\ell}\le C$. So $\sum_{\mathfrak B\setminus O}|\omega V|\le C\ell t$, and \eqref{eq:trunc} gives
+\[
+ \sum_{\mathfrak B\setminus O}|\omega V||\omega F|\le C\lambda\ell t+tL^{-6}\le C\sqrt{\theta I\ell^3}\,t+tL^{-6}\le C_\eta\sqrt\kappa\,t+tL^{-6}.
+\]
+On $O\cap\mathfrak B$ we use \eqref{eq:l2} and the bound for the maximum in \cref{lem:deep}:
+\[
+ \sum_{O\cap\mathfrak B}|\omega V||\omega F|\le(tL^6)^{1/2}\,C\sqrt L\,(Ct/M_0)^{1/2}=CtL^{-1/2}.
+\]
+
+\begin{proof}[Proof of the lower bound in \cref{thm:plane}]
+Outside an event of probability at most $C/t+L^{-2}$, all terms on the right-hand side of \eqref{eq:main2} are together less than $t/2$, if the constants are chosen suitably and $t$ is large. Then $B<t/2$, and by \eqref{eq:B} we have $R_t\ge r$. So
+\begin{equation}\label{eq:twotail}
+ \PP\Bigl(R_t<\frac{c\,t}{L^2\ell^3}\Bigr)\le\frac C{L^2}.
+\end{equation}
+For $t=2^j$ these probabilities are summable. By the Borel--Cantelli lemma the bound holds for all large $j$, and since $R_t$ is non-decreasing in $t$ it holds for all large $t$ with a smaller constant.
+\end{proof}
+
+\section{The upper bound}\label{sec:upper}
+In this section $Z$ is the walk $M(2,1,1)$. The horizontal steps are the first departures, so they start at distinct sites. Let $X=(X_n)$ and $Y=(Y_n)$ be the simple random walks on $\ZZ$ formed by the horizontal and by the vertical steps. They are independent, and the walk $Z$ is determined by them. Let $T_i$ be the time at which the walk reaches its $(i+1)$-st new site, so $T_0=0$, and let $U_i$ be the number of vertical steps before $T_i$. These times are finite almost surely, because the vertical walk leaves every finite set. At time $T_i$ exactly $i$ horizontal steps have been made, so the first coordinate is $X_i$, and
+\begin{equation}\label{eq:RT}
+ R_t\ge n+1\quad\Longleftrightarrow\quad T_n\le t .
+\end{equation}
+Given all of $X$, the number $U_i$ is a stopping time for $Y$.
+
+An interval $[a,b]$ with integer ends and $b-a=s\ge1$ is called \emph{$\eps$-slow} if $X$ takes at most $1+\eps\sqrt s$ values on it.
+
+\begin{lemma}\label{lem:slow}
+There is $c_2>0$ such that for $0<\eps\le\frac12$ and every $\eps$-slow interval $[a,b]$ of length $s$ the conditional probability that $U_b-U_a\ge c_2s/\eps^2$, given $X$ and the vertical steps before $T_a$, is at least $\frac34$.
+\end{lemma}
+\begin{proof}
+The $s+1$ sites reached at the times $T_a,\dots,T_b$ are distinct, and their first coordinates take at most $1+\eps\sqrt s$ values. At least two values occur, so $\eps\sqrt s\ge1$. So the second coordinates take at least $(s+1)/(2\eps\sqrt s)$ values, and between $T_a$ and $T_b$ the vertical walk has two positions at distance at least $\sqrt s/(2\eps)-1\ge\sqrt s/(4\eps)$; here $\sqrt s\ge1/\eps\ge4\eps$. So its maximal distance from the position at time $T_a$ is at least $\sqrt s/(8\eps)$. By Doob's inequality a simple random walk has reached this distance after $N$ steps with probability at most $4N\cdot64\eps^2/s$. For $N=s/(1024\,\eps^2)$ this is $\frac14$. The vertical steps after $T_a$ are independent of the conditioning.
+\end{proof}
+
+\begin{proposition}\label{prop:upper}
+There are $c,C>0$ such that for all large $n$
+\[
+ \PP(T_n<c\,n\log\log n)\le C\exp\bigl(-c\,n\,e^{-\sqrt{\log n}}\bigr).
+\]
+\end{proposition}
+\begin{proof}
+Let $k=\lfloor\sqrt{\log n}\rfloor$ and $K=2^k$, and divide $[0,n]$ into $\lfloor n/K\rfloor$ blocks of length $K$ and a rest. Angel, Holmes and Ram\'irez \cite[Proposition 4.5]{AHR} prove that there is $\delta_1>0$ such that a given point of $[0,2^k]$ lies in no $\eps$-slow dyadic interval contained in $[0,2^k]$ with probability at most
+\[
+ \bigl(1-e^{-\delta_1/\eps^2}\bigr)^{k-9-2|\log_2(\eps/4)|} .
+\]
+(In the proof of \cite[Lemma 4.4]{AHR}, on which this rests, one has to put $T_j=T_{j-1}$ for the finitely many $j$ with $\lfloor\eps2^{j/2}\rfloor=0$.) We take $\eps=(2\delta_1/\log k)^{1/2}$. Then $e^{-\delta_1/\eps^2}=k^{-1/2}$, and the probability tends to zero as $n\to\infty$. In each block consider the maximal slow dyadic intervals. They have disjoint interiors. An interval of length $s$ contains $s+1\le2s$ integers, so the expected proportion of the length of a block that is covered by them is at least $\frac14$ for large $n$. The proportions in different blocks are independent, and by Hoeffding's inequality the total length $\Sigma$ of the chosen intervals is at least $n/8$, outside an event of probability $e^{-cn/K}$. This event depends on $X$ only.
+
+Given $X$, let $s_1,s_2,\dots$ be the lengths of the chosen intervals in their natural order, and let $\chi_j$ be the indicator of the event in \cref{lem:slow} for the $j$-th one. By that lemma $\sum_js_j\chi_j$ is at least $\frac34\Sigma$ plus a martingale with increments bounded by $s_j\le K$. Since $\sum s_j^2\le K\Sigma$, the Azuma--Hoeffding inequality shows that $\sum s_j\chi_j\ge\frac12\Sigma$ outside an event of conditional probability at most $e^{-c\Sigma/K}$. Otherwise
+\[
+ T_n\ge U_n\ge\frac{c_2}{\eps^2}\cdot\frac\Sigma2\ge c\,n\log k\ge c\,n\log\log n .
+\]
+Since $K\le e^{\sqrt{\log n}}$, the proof is complete.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in \cref{thm:plane}]
+Let $n=\lceil Ct/\log\log t\rceil$. If $C$ is large, then $c\,n\log\log n>t$ for large $t$, and \eqref{eq:RT} and \cref{prop:upper} give $\PP(R_t>n)\le\PP(T_n\le t)\le C'\exp(-t^{1/2})$ for large $t$. This is summable over $t$.
+\end{proof}
+Since $R_t\le t+1$, the last bound also gives $\EE R_t=O(t/\log\log t)$, and \eqref{eq:twotail} gives $\EE R_t\ge ct/((\log t)^2(\log\log t)^3)$ for large $t$.
+
+\section{The zero--one law}\label{sec:zo}
+\subsection{Stacks}\label{sec:stacks}
+At every site of $\ZZ^2$ we place a stack of instructions: first a horizontal unit step, then an infinite sequence of vertical unit steps. All instructions are independent and fair. The walk starts at the origin $o$ and follows the instructions; each departure from a site uses the next instruction of its stack. This gives the walk $M(2,1,1)$. Once the stacks are fixed the walk is deterministic. Let $A$ be the event that every site is visited infinitely often. By \cite[Theorem 1.1]{AHR}, $\PP(D=\ZZ^2)=\PP(A)$ and $\PP(D=\emptyset)=1-\PP(A)$. So \cref{thm:zo} says that $\PP(A)\in\{0,1\}$.
+
+We write $\mathsf s=(\mathsf h,\mathsf v)$ for the collection of all stacks, $\mathsf h$ for the horizontal and $\mathsf v$ for the vertical instructions.
+
+\subsection{Balanced changes}\label{sec:balanced}
+Suppose $\mathsf s'$ arises from $\mathsf s$ by changing finitely many instructions. An instruction at $z$ with the value $e$ points to the site $z+e$. We call the change \emph{balanced} if for every site $y$ the number of changed instructions that point to $y$ is the same before and after the change.
+
+\begin{lemma}\label{lem:replay}
+If $\mathsf s'$ is a balanced change of $\mathsf s$, then $\mathsf s\in A$ if and only if $\mathsf s'\in A$.
+\end{lemma}
+\begin{proof}
+By symmetry it is enough to show that $\mathsf s\in A$ implies $\mathsf s'\in A$. Let $\mathsf s\in A$. Then the walk returns to $o$ infinitely often. Consider a return at a time so late that at every site with a changed instruction all changed instructions and at least one later instruction have been used. Let $n(z)$ be the number of instructions used at $z$ up to this time. We claim that the walk in $\mathsf s'$ also returns to $o$ at some time at which it has used exactly the first $n(z)$ instructions at every $z$.
+
+Let $\Omega$ be the finite directed multigraph formed by the first $n(z)$ instructions of $\mathsf s'$ at every $z$. In $\mathsf s$ the walk made a closed path with these numbers of departures, so the number of arrows of $\mathsf s$ that point to $y$ is $n(y)$ for every $y$. The change is balanced, so the same is true for $\Omega$. Follow the walk in $\mathsf s'$ until it is at a site where all $n(z)$ instructions have been used. If this site were $y\ne o$, the walk would have arrived at $y$ once more often than it has left it, that is $n(y)+1$ times, which is impossible. So the walk is at $o$, and the unused arrows of $\Omega$ again have equally many arrows into and out of each site. Let $\mathcal U$ be the set of sites with unused arrows out of them, and suppose that it is not empty. We have $o\notin\mathcal U$. For $z\in\mathcal U$ the last arrow $\Omega$ contains at $z$ is unused, so the site it points to has an unused arrow into it and hence also one out of it, and belongs to $\mathcal U$. The last arrows were not changed. In $\mathsf s$ the last departure from $z\neq o$ before the return to $o$ leads to a site which is either $o$ or has a later last departure. So by following the last arrows from a site of $\mathcal U$ we reach $o$ after finitely many steps, and $o\in\mathcal U$, a contradiction. This proves the claim.
+
+The return in $\mathsf s$ can be chosen arbitrarily late, and then every $n(z)$ is arbitrarily large. So the walk in $\mathsf s'$ visits every site infinitely often.
+\end{proof}
+
+\subsection{Two steps}\label{sec:two}
+\begin{proposition}\label{prop:cond}
+For every fixed $\mathsf h$ the probability $p(\mathsf h)=\PP(A\mid\mathsf h)$, with respect to independent fair vertical instructions, is $0$ or $1$.
+\end{proposition}
+\begin{proof}
+A finite permutation of the vertical instructions inside a stack is a balanced change, so by \cref{lem:replay} it does not affect $A$. Given $\alpha>0$ there is an event $A_\alpha$ that depends on finitely many vertical instructions only, with $\PP(A\triangle A_\alpha\mid\mathsf h)\le\alpha$. Permutations inside the stacks move these instructions to other places, and we obtain an independent event $A_\alpha'$ of the same probability with $\PP(A\triangle A'_\alpha\mid\mathsf h)\le\alpha$. So $|p(\mathsf h)-\PP(A_\alpha)^2|\le2\alpha$ and $|p(\mathsf h)-\PP(A_\alpha)|\le\alpha$. As $\alpha\to0$ this gives $p(\mathsf h)=p(\mathsf h)^2$. This is the argument of Hewitt and Savage~\cite{HS}.
+\end{proof}
+
+\begin{proposition}\label{prop:swap}
+Let $\mathsf h'$ arise from $\mathsf h$ by exchanging the horizontal instructions at two sites $(i,p)$ and $(i,q)$ of the same column with $q-p$ even. Then $p(\mathsf h')=p(\mathsf h)$.
+\end{proposition}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.8,>=stealth,every node/.style={font=\small}]
+\foreach \X/\lab in {0/before,7.2/after}{
+ \begin{scope}[xshift=\X cm]
+ \foreach \a in {-1,0,1} \foreach \b in {0,...,4} \fill (1.6*\a,\b) circle (1.5pt);
+ \node at (0,-1) {\lab};
+ \node at (-1.6,-0.5) {$i-1$}; \node at (0,-0.5) {$i$}; \node at (1.6,-0.5) {$i+1$};
+ \end{scope}}
+\node[left] at (-2,0) {$p$}; \node[left] at (-2,4) {$q$};
+\draw[->,thick] (0.1,0)--(1.45,0); \draw[->,thick] (-0.1,4)--(-1.45,4);
+\foreach \b in {1,3}{\draw[->,thick] (1.6,\b+0.1)--(1.6,\b+0.88); \draw[->,thick] (-1.6,\b-0.1)--(-1.6,\b-0.88);}
+\begin{scope}[xshift=7.2cm]
+\draw[->,thick] (-0.1,0)--(-1.45,0); \draw[->,thick] (0.1,4)--(1.45,4);
+\foreach \b in {1,3}{\draw[->,thick] (1.6,\b-0.1)--(1.6,\b-0.88); \draw[->,thick] (-1.6,\b+0.1)--(-1.6,\b+0.88);}
+\end{scope}
+\end{tikzpicture}
+\caption{The exchange in \cref{prop:swap} for $q=p+4$. The horizontal instructions at $(i,p)$ and $(i,q)$ are exchanged, and one vertical instruction is reversed at the heights $p+1$ and $p+3$ in each neighbouring column. Every site receives as many of the drawn arrows before as after.}
+\label{fig:swap}
+\end{figure}
+
+\begin{proof}
+Let $p<q$. If the two instructions are equal there is nothing to prove. Suppose that the instruction at $(i,p)$ points to the right and the one at $(i,q)$ to the left. After the exchange, column $i+1$ receives an arrow at height $q$ in place of $p$, and column $i-1$ an arrow at height $p$ in place of $q$. For each of the heights $j=p+1,p+3,\dots,q-1$ we change one instruction at $(i+1,j)$ from up to down, and one instruction at $(i-1,j)$ from down to up. In column $i+1$ the first change moves an arrow from $j+1$ to $j-1$. Altogether these changes remove an arrow at $q$ and add one at $p$, since the contributions at the heights between $p$ and $q$ cancel. In column $i-1$ it is the opposite. So the exchange together with these changes is balanced. In the other case we interchange up and down.
+
+Almost surely every stack contains infinitely many vertical instructions of both kinds, so instructions as required exist. For a finite set $\Phi$ of places of vertical instructions let $f_\Phi$ be the map that reverses the instructions in these places. It preserves the law of $\mathsf v$. Suppose that $p(\mathsf h)>0$. For almost every $\mathsf v$ with $(\mathsf h,\mathsf v)\in A$ there is $\Phi$ with $(\mathsf h',f_\Phi(\mathsf v))\in A$, by \cref{lem:replay}. There are countably many sets $\Phi$, so for one of them this holds with positive probability, and $p(\mathsf h')>0$. By symmetry $p(\mathsf h)>0$ if and only if $p(\mathsf h')>0$, and \cref{prop:cond} completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:zo}]
+Divide $\ZZ^2$ into classes, where two sites are in the same class if they are in the same column and the difference of their heights is even. All classes are infinite. By \cref{prop:swap} the event $\{p(\mathsf h)=1\}$ does not change under permutations of finitely many horizontal instructions inside the classes. The horizontal instructions are independent with the same law. So the argument in the proof of \cref{prop:cond} shows that this event has probability $0$ or $1$. By \cref{prop:cond} its probability is $\EE\,p(\mathsf h)=\PP(A)$.
+\end{proof}
+
+\section*{Open problems}
+\begin{enumerate}
+\item Is $M(2,1,1)$ recurrent? By \cref{thm:zo} it is enough to show that $\PP(D=\ZZ^2)>0$. The bounds for the range do not decide this, because they do not control how the visits are distributed among the sites.
+\item What is the order of $R_t$ for $M(2,1,1)$? The simulation in \cref{sec:intro} suggests $t/(\log t)^2$. The proof in \cref{sec:twologs} needs $\sqrt\theta\log t$ to be small, because this is the order of the variance of $F$ at a single site, and it loses a second logarithm in the integral $I$. The upper bound uses only the sites of the horizontal steps and does not see how the vertical walk returns to old sites.
+\item Is the range of $M(3,2,1)$ and of $M(3,1,2)$ of order $t$? Both walks are transient. In \eqref{eq:master} the logarithms in \cref{thm:three} come from the maximum of $F$. The argument of \cref{sec:twologs} does not apply as it stands: it uses that the walk stays in a box with at most $t$ times a power of $\log t$ sites, and in dimension three the box has about $t^{3/2}$ sites.
+\item Does $R_t/\EE R_t$ converge to $1$ in probability for $M(2,1,1)$? The estimate \eqref{eq:planetail} bounds the lower tail at a scale that may be far below the mean, and we have no variance bound: a change of one instruction can change the whole later path.
+\item For which pairs of laws $\mu$, $\nu$ on $\ZZ^2$ is there a zero--one law? \Cref{lem:replay} holds for all of them. \Cref{prop:swap} uses that the change of one horizontal instruction can be compensated, after an exchange inside a column, by vertical ones, and this is a property of the two sets of steps.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement
+No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the
+Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through
+its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of the author's research project on AI systems proving mathematical problems. The questions are due to Angel, Holmes and Ram\'irez~\cite{AHR}, and \cref{sec:upper} rests on their Proposition 4.5 and \cref{sec:zo} on their Theorem 1.1. Codex (OpenAI) wrote the first proofs of \cref{thm:zo,thm:plane}. Claude Opus 5.6 (Anthropic) checked these proofs by deriving them again, proved the lower bound in \cref{thm:plane} in its present form (\cref{sec:twologs}), wrote \cref{thm:gen,thm:three} and their proofs, and wrote the text. The first proof by Codex gave a lower bound with a larger power of the logarithm. Another run of Claude Opus 5.6, which was given the text and the cited papers, read all proofs. No mathematician has read them. These checks are not peer review or formal verification.
+The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+{\small
+\begin{thebibliography}{99}
+\bibitem{AH} O. Angel and A. E. Holroyd, \emph{Recurrent rotor-router configurations}, J. Comb. 3 (2012), no. 2, 185--194. \url{https://doi.org/10.4310/JOC.2012.v3.n2.a3}
+\bibitem{AHR} O. Angel, M. Holmes and A. Ram\'irez, \emph{Balanced excited random walk in two dimensions}, Ann. Probab. 51 (2023), no. 4, 1421--1448. \url{https://doi.org/10.1214/23-AOP1622}. arXiv:2110.15889
+\bibitem{BKS} I. Benjamini, G. Kozma and B. Schapira, \emph{A balanced excited random walk}, C. R. Math. Acad. Sci. Paris 349 (2011), no. 7--8, 459--462. \url{https://doi.org/10.1016/j.crma.2011.02.018}
+\bibitem{BW} I. Benjamini and D. B. Wilson, \emph{Excited random walk}, Electron. Commun. Probab. 8 (2003), 86--92. \url{https://doi.org/10.1214/ECP.v8-1072}
+\bibitem{CPR} D. Camarena, G. Panizo and A. F. Ram\'irez, \emph{An overview of the balanced excited random walk}, preprint, 2020. arXiv:2002.05750
+\bibitem{dlP} V. H. de la Pe\~na, M. J. Klass and T. L. Lai, \emph{Self-normalized processes: exponential inequalities, moment bounds and iterated logarithm laws}, Ann. Probab. 32 (2004), no. 3A, 1902--1933. \url{https://doi.org/10.1214/009117904000000397}
+\bibitem{HS} E. Hewitt and L. J. Savage, \emph{Symmetric measures on Cartesian products}, Trans. Amer. Math. Soc. 80 (1955), 470--501. \url{https://doi.org/10.1090/S0002-9947-1955-0076206-8}
+\bibitem{KZ} E. Kosygina and M. P. W. Zerner, \emph{Excited random walks: results, methods, open problems}, Bull. Inst. Math. Acad. Sin. (N.S.) 8 (2013), no. 1, 105--157.
+\bibitem{LP} R. Lyons and Y. Peres, \emph{Probability on trees and networks}, Cambridge Univ. Press, 2016. \url{https://doi.org/10.1017/9781316672815}
+\bibitem{PQ} Y. Peres and S. Qin, \emph{Transience of a balanced excited random walk with vertical motion on return visits}, preprint, 2026. arXiv:2611.41119
+\bibitem{PSS} Y. Peres, B. Schapira and P. Sousi, \emph{Martingale defocusing and transience of a self-interacting random walk}, Ann. Inst. Henri Poincar\'e Probab. Stat. 52 (2016), no. 3, 1009--1022. \url{https://doi.org/10.1214/14-AIHP667}
+\bibitem{Qin} S. Qin, \emph{Recurrence and range of the balanced excited random walk $M(2,1,2)$}, preprint, 2026. arXiv:2609.30045
+\bibitem{Qin2} S. Qin, \emph{Transience of overlapping balanced excited random walks in dimensions at least three}, preprint, 2026. arXiv:2611.41075
+\bibitem{Stein} E. M. Stein, \emph{Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory Integrals}, Princeton University Press, 1993.
+\end{thebibliography}}
+
+\clearpage
+\section*{Notation}
+\noindent
+\begin{tabular}{@{}p{0.17\textwidth}p{0.46\textwidth}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+$M(d,d_1,d_2)$, $R_t$, $D$ & the walk; its range; sites visited infinitely often & \cref{sec:intro} & p.~\pageref{sec:intro}\\
+$\mu$, $\nu$, $a$, $b$ & laws of first and of later departures; their symbols & \cref{sec:intro} & p.~\pageref{thm:gen}\\
+$I(\theta,m)$, $L$ & integral of the resolvent; $\log(2+t)$ & \cref{sec:intro} & \eqref{eq:I}\\
+$r$, $T$, $H$, $V$, $B$ & bound for the range; stopping time; departures; their number & \cref{sec:setup} & p.~\pageref{sec:setup}\\
+$h$, $v$, $e_z$ & Fourier transforms of $H$, $V$; characters & \cref{sec:setup} & \eqref{eq:pars}\\
+$\phi_\xi$, $\psi_\xi$, $S_H$, $S_V$ & normalised increments; martingales & \cref{sec:setup} & \eqref{eq:phi}, \eqref{eq:tele}\\
+$G$, $E_H$, $E_V$, $F$ & resolvent; energies; field & \cref{sec:identity} & \eqref{eq:id}, \eqref{eq:main}\\
+$g$, $\Gamma$, $\Lambda$ & inverse transform of $G$; largest potential of $V$; its bound & \cref{sec:mix} & \eqref{eq:Lambda}, Lem.~\ref{lem:energy}\\
+$J$ & integral of $G^2$ & \cref{sec:mix} & \eqref{eq:master}\\
+$u$, $s$, $\delta$ & two groups of coordinates of $k$; $d-d_2$ & \cref{sec:M} & \eqref{eq:quad}\\
+$g_*$, $\sigma$, $N(j)$ & $g$ on the last axis; its sum; later departures at height $j$ & \cref{sec:M} & Lem.~\ref{lem:Gamma}\\
+$\ell$, $\alpha$, $\rho$, $\beta$ & $\log(2+L)$; $\sqrt\theta$; $1/L$; $\rho\alpha$ & \cref{sec:twologs} & \eqref{eq:par2}\\
+$\omega$, $\zeta$, $|z|_\beta$ & cut-off; kernel of $1-\omega$; $|x|+\beta|y|$ & \cref{sec:twologs} & p.~\pageref{eq:split}, Lem.~\ref{lem:kernel}\\
+$\mathfrak B$, $\lambda$, $M_0$, $V_0$, $b_Q$, $O$ & box; bounds for $\omega F$ and $V_0$; parts of $V$; exceptional set & \cref{sec:twologs} & p.~\pageref{eq:trunc}\\
+$X$, $Y$, $T_i$, $U_i$ & coordinate walks; time of the $(i+1)$-st new site; vertical steps & \cref{sec:upper} & \eqref{eq:RT}\\
+$\eps$-slow & interval on which $X$ takes few values & \cref{sec:upper} & Lem.~\ref{lem:slow}\\
+$\mathsf s=(\mathsf h,\mathsf v)$, $A$, $p(\mathsf h)$ & instructions; recurrence; its conditional probability & \cref{sec:zo} & p.~\pageref{sec:stacks}, Prop.~\ref{prop:cond}\\
+balanced & change that keeps the number of arrows into each site & \cref{sec:zo} & p.~\pageref{sec:balanced}\\
+\bottomrule
+\end{tabular}
+
+\end{document}
