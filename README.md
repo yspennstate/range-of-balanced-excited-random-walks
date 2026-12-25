@@ -1,5 +1,7 @@
 # The range of balanced excited random walks and a zero-one law in the plane
 
+Zenodo: [doi:10.5281/zenodo.25566179](https://doi.org/10.5281/zenodo.25566179) (all versions).
+
 Yitzchak Shmalo
 
 A walk on the square lattice takes a fair horizontal step when it leaves a site for the first time and a fair vertical
