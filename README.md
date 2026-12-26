@@ -16,7 +16,7 @@ departure from a site and another one for the later departures.
 
 ## Contents
 
-- `paper.tex`, `paper.pdf`: the paper.
+- `paper.tex`, [`paper.pdf`](paper.pdf): the paper.
 - `src/range_simulation.py`: simulation of the range of the walk in the plane.
 - `src/range_output.txt`: its output for t up to 2^20 and 60 runs.
 
